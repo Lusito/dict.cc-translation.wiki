@@ -42,9 +42,25 @@ Now Mozilla wants to jump on the waggon, which at first sounds like a neat idea.
 
 Here's the Problem: Web-Extensions are very limited in what they can do. 
 - A lot of the old extensions can not be ported at all.
-  - Extensions which made Firefox great like Firebug, DownloadThemAll, etc. are impossible with web-extensions.
+  - Extensions which made Firefox great like Firebug, DownloadThemAll, Classic Theme Restorer, etc. are impossible with web-extensions.
 - Some of the old extensions can be ported to Web-Extensions.
   - That doesn't mean the extension authors will actually do it.
 - The rest (like mine) are a lot of work to port and might be crippled along the way.
 
-.. to be continued
+## The future of this add-on
+So, I decided to port the add-on to web-extensions anyway, but mainly so I can move to chrome or chromium as soon as possible, since they are faster, more stable and they don't alienate their userbase every few month. Besides, Mozilla tries to make Firefox more like chrome every day, so why not use the real deal instead?
+
+As long as it's not too much work, I will make it work with Firefox as well, since some of you might stay loyal.
+
+Here are the things I had to cripple along the way:
+- Overlay panels are not available in web-extensions.. so I needed to move back to injecting html into the website itself.
+  - I found a way to reduce the impact of the websites stylesheet on the micro-panel, but there might still be issues.
+  - Overlay popups, showing pocket.dict.cc and syn.dict.cc temporarily will not work anymore.
+- I can't freely customize the context-menu items. It is possible to create multiple entries, but as soon as there is more than one item, they will be moved in a submenu named after the add-on.
+  - So gone is the option "Show first translation at top level"
+- There is no sidebar support in web-extensions.
+  - Mozilla is working on sidebar support, but in a very crippled way, which does not allow me to programmatically show it. You'd have to open it manually before I can show translations in it..
+
+What's been added:
+- Since (at least in chrome), an add-on button will be added to the toolbar/UI with no way to stop it (you can only move it to the menu), I wanted to make some use of it.
+  - This will now show a popup on click. Here you can manually enter text to be translated.
