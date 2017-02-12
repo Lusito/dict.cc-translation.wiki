@@ -1,5 +1,3 @@
-(Work in progress rant)
-
 As some of you might know, Mozilla will discontinue all add-ons except web-extensions, saying web-extensions are the future.
 
 # Long Story Short
